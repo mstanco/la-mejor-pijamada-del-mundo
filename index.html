@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Mejor Pijamada del Mundo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #faf8f4;
+      --warm-white: #f5f2ec;
+      --dark: #1a1714;
+      --mid: #5c5650;
+      --accent: #c9a96e;
+      --accent-light: #e8d9be;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--dark);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Top bar ── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 48px;
+    }
+
+    .site-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 13px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 24px 60px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    /* Decorative top rule */
+    .hero::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 80px;
+      background: var(--accent);
+      margin: 0 auto 48px;
+    }
+
+    .eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(42px, 8vw, 96px);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--dark);
+      max-width: 820px;
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(18px, 3vw, 26px);
+      color: var(--mid);
+      margin-bottom: 72px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Countdown ── */
+    .countdown-label {
+      font-size: 10px;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 32px;
+    }
+
+    .countdown {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(24px, 5vw, 64px);
+      margin-bottom: 40px;
+    }
+
+    .unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .unit-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(56px, 10vw, 120px);
+      line-height: 1;
+      color: var(--dark);
+      min-width: 2ch;
+      text-align: center;
+      /* subtle transition */
+      transition: opacity 0.15s ease;
+    }
+
+    .unit-label {
+      font-size: 9px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    .separator {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 300;
+      color: var(--accent-light);
+      line-height: 1;
+      align-self: flex-start;
+      padding-top: 0.05em;
+      user-select: none;
+    }
+
+    /* Decorative date line */
+    .date-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--mid);
+      letter-spacing: 0.08em;
+    }
+
+    /* Decorative bottom rule */
+    .hero::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 1px;
+      background: var(--accent-light);
+      margin: 60px auto 0;
+    }
+
+    /* ── Floating petals / decorative dots ── */
+    .deco {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .deco-tl {
+      top: 0; left: 0;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle at 0% 0%, var(--accent-light) 0%, transparent 65%);
+      opacity: 0.5;
+    }
+
+    .deco-br {
+      bottom: 0; right: 0;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle at 100% 100%, var(--accent-light) 0%, transparent 65%);
+      opacity: 0.4;
+    }
+
+    /* ── Finished state ── */
+    .finished-msg {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(28px, 5vw, 56px);
+      font-style: italic;
+      color: var(--accent);
+      margin-top: 16px;
+      animation: fadePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes fadePulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.5; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      header { padding: 20px 24px; }
+      .countdown { gap: 16px; }
+      .separator { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative gradients -->
+  <div class="deco deco-tl" aria-hidden="true"></div>
+  <div class="deco deco-br" aria-hidden="true"></div>
+
+  <header>
+    <span class="site-logo">Pijamada 2026</span>
+  </header>
+
+  <main class="hero" role="main">
+    <p class="eyebrow">Una noche especial</p>
+
+    <h1>La mejor<br /><em>Pijamada</em><br />del Mundo!!!</h1>
+
+    <p class="subtitle">Cuenta regresiva oficial &mdash; no faltes</p>
+
+    <p class="countdown-label">Faltan</p>
+
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div class="unit">
+        <span class="unit-value" id="days">--</span>
+        <span class="unit-label">Días</span>
+      </div>
+      <span class="separator" aria-hidden="true">:</span>
+      <div class="unit">
+        <span class="unit-value" id="hours">--</span>
+        <span class="unit-label">Horas</span>
+      </div>
+      <span class="separator" aria-hidden="true">:</span>
+      <div class="unit">
+        <span class="unit-value" id="minutes">--</span>
+        <span class="unit-label">Minutos</span>
+      </div>
+      <span class="separator" aria-hidden="true">:</span>
+      <div class="unit">
+        <span class="unit-value" id="seconds">--</span>
+        <span class="unit-label">Segundos</span>
+      </div>
+    </div>
+
+    <p class="date-line" id="date-display">14 de Marzo, 2026 &mdash; 7:20 AM ET</p>
+  </main>
+
+  <script>
+    // Target: March 14 2026 at 7:20 AM Eastern Time
+    // March 14 is after DST starts (Mar 8 2026), so Eastern = EDT = UTC-4
+    const TARGET = new Date('2026-03-14T07:20:00-04:00');
+
+    const pad = n => String(n).padStart(2, '0');
+
+    const els = {
+      days:    document.getElementById('days'),
+      hours:   document.getElementById('hours'),
+      minutes: document.getElementById('minutes'),
+      seconds: document.getElementById('seconds'),
+    };
+
+    function tick() {
+      const now  = Date.now();
+      const diff = TARGET.getTime() - now;
+
+      if (diff <= 0) {
+        // It's time!
+        Object.values(els).forEach(el => el.textContent = '00');
+        clearInterval(timer);
+
+        const msg = document.createElement('p');
+        msg.className = 'finished-msg';
+        msg.textContent = '¡Ya es la hora! 🌙✨';
+        document.querySelector('.hero').appendChild(msg);
+        return;
+      }
+
+      const totalSecs = Math.floor(diff / 1000);
+      const days    = Math.floor(totalSecs / 86400);
+      const hours   = Math.floor((totalSecs % 86400) / 3600);
+      const minutes = Math.floor((totalSecs % 3600) / 60);
+      const seconds = totalSecs % 60;
+
+      els.days.textContent    = pad(days);
+      els.hours.textContent   = pad(hours);
+      els.minutes.textContent = pad(minutes);
+      els.seconds.textContent = pad(seconds);
+    }
+
+    tick();
+    const timer = setInterval(tick, 1000);
+  </script>
+
+</body>
+</html>
